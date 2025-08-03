@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<h3 class="mb-3">{% if form.title.data %}Edit{% else %}Create{% endif %} Note</h3>
+
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.title.label(class_='form-label') }}
+    {{ form.title(class_='form-control') }}
+    {% if form.title.errors %}
+      <div class="text-danger">{{ form.title.errors[0] }}</div>
+    {% endif %}
+  </div>
+
+  <div class="mb-3">
+    {{ form.description.label(class_='form-label') }}
+    {{ form.description(class_='form-control', rows=5) }}
+    {% if form.description.errors %}
+      <div class="text-danger">{{ form.description.errors[0] }}</div>
+    {% endif %}
+  </div>
+
+  <div class="mb-3">
+    {{ form.tags.label(class_='form-label') }}
+    {{ form.tags(class_='form-control') }}
+    <small class="form-text text-muted">แยกแท็กด้วยเครื่องหมายคอมม่า (,)</small>
+    {% if form.tags.errors %}
+      <div class="text-danger">{{ form.tags.errors[0] }}</div>
+    {% endif %}
+  </div>
+
+  <button type="submit" class="btn btn-primary">Save</button>
+  <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
